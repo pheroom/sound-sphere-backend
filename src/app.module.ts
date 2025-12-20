@@ -35,14 +35,16 @@ import {PlaylistTracks} from "./playlists/playlist-tracks.model";
             rootPath: path.resolve(__dirname, '..', 'static')
         }),
         SequelizeModule.forRoot({
-            dialect: 'postgres',
+            dialect: (process.env.DB_DIALECT as any) || 'postgres',
             host: process.env.POSTGRES_HOST,
             port: Number(process.env.POSTGRES_PORT),
             username: process.env.POSTGRES_USER,
             password: process.env.POSTGRES_PASSWORD,
             database: process.env.POSTGRES_DB,
+            storage: process.env.DB_STORAGE,
             dialectOptions: process.env.POSTGRES_SLL_REQUIRED ? {ssl: {require: true}} : {},
             autoLoadModels: true,
+            synchronize: true,
             models: [User, Artist, UserBlockedArtists, Album, AlbumArtists, UserFavouriteAlbums, Track, TrackArtists,
                 UserFavouriteTracks, Playlist, UserFavouritePlaylists, PlaylistTracks]
         }),
