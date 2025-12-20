@@ -52,7 +52,13 @@ export class UsersService {
         if(image){
             updates.avatarURL = await this.filesService.createFile(FileTypes.IMAGE, image)
         }
-        const [_, [updatedUser]] = await this.userRepository.update(updates, { where: { id: user.id }, returning: true });
+        const [affectedCount, affectedRows] = await this.userRepository.update(updates, { where: { id: user.id }, returning: true });
+        let updatedUser;
+        if (affectedRows && affectedRows.length > 0) {
+            updatedUser = affectedRows[0];
+        } else {
+            updatedUser = await this.userRepository.findByPk(user.id);
+        }
         return updatedUser
     }
 

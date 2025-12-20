@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import {forwardRef, Module} from '@nestjs/common';
 import { PlaylistsController } from './playlists.controller';
 import { PlaylistsService } from './playlists.service';
 import {SequelizeModule} from "@nestjs/sequelize";
@@ -16,7 +16,7 @@ import {AuthModule} from "../auth/auth.module";
     imports: [
         SequelizeModule.forFeature([PlaylistTracks, Playlist, User, UserFavouritePlaylists, Track]),
         FilesModule,
-        AuthModule
+        forwardRef(() => AuthModule)
     ],
     exports: [
         PlaylistsService

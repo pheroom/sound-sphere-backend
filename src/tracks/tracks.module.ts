@@ -23,7 +23,7 @@ import {Playlist} from "../playlists/playlist.model";
         FilesModule,
         AlbumsModule,
         ArtistsModule,
-        AuthModule,
+        forwardRef(() => AuthModule),
     ],
     exports: [
         TracksService,
